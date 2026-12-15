@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Are Three Enough? A satellite security puzzle</title>
+<style>
+:root{--space:#07182b;--deep:#0e2840;--cream:#faf5e9;--text:#0b2439;--soft:#455e6a;--mint:#72f1ce;--green:#006c59;--orange:#b54626;--amber:#ffbc38;--grid:#d2d2c5;--paper:#fffdf6;--sky:#cbdce9;--display:"Franklin Gothic Heavy","Arial Black",system-ui,sans-serif;--mono:Consolas,ui-monospace,monospace;--sans:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--text);font:17px/1.5 var(--sans)}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.1}button,summary,input[type=range]{cursor:pointer}button{font:inherit;color:inherit;background:none;border:none;padding:0}a{color:inherit;text-underline-offset:.25em}summary{font-weight:700}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #498eff;outline-offset:5px}
+.wrap{max-width:1240px;width:89.5%;margin:auto}.top{background:radial-gradient(ellipse 65% 84% at 14% 28%,#153754 0,transparent 87%),var(--space);color:#fffbef}.bar,.brand,.paperlink,.view,.seg,.headrow,.tallies,.axis,.metas,.labhead,.readmore{display:flex;align-items:center}.bar,.headrow,.tallies,.axis,.metas,.labhead{justify-content:space-between;gap:16px}.bar{min-height:85px;flex-wrap:wrap;gap:12px;padding-block:18px}.brand{gap:14px;font:700 24px/1.1 var(--sans);letter-spacing:-1px}.brand svg{flex-shrink:0}.paperlink{gap:9px;color:var(--mint);font-weight:650;font-size:16px;text-decoration:none}.paperlink:hover,.see:hover{text-decoration:underline}.paperlink svg{width:17px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cinema{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,25%);gap:clamp(22px,3.2vw,54px);padding:8px 0 34px;align-items:center}.stage{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:10px;background:#040f1d;aspect-ratio:16/9;box-shadow:0 11px 35px #0107125e}.stage.short{aspect-ratio:auto;height:clamp(465px,63vh,650px);background:radial-gradient(ellipse at 40% 62%,#153653,#041121)}video{width:100%;height:100%;display:block;object-fit:contain;min-width:0;min-height:0;position:absolute;inset:0}.play{width:100%;height:100%;position:absolute;top:0;left:0;display:grid;place-items:center}.play[hidden]{display:none}.play svg{width:clamp(46px,5.6vw,78px);filter:drop-shadow(0 4px 17px #030916b5);transition:transform .23s}.play:hover svg{transform:scale(1.075)}.play:focus-visible{outline-offset:-4px}
+.seg{gap:4px;border-radius:16px;background:#142e47;padding:5px;max-width:372px}.seg button{border-radius:12px;flex:1;display:grid;text-align:left;align-content:center;padding:9px 12px;min-height:54px;font-size:15px;font-weight:700;line-height:1.25}.seg button span{font:13px var(--mono);margin-top:5px;color:#abc5d9}.seg button[aria-pressed=true]{background:var(--mint);color:#072742}.seg button[aria-pressed=true] span{color:#093f4b}.capline{color:var(--sky);font-size:14px;line-height:1.4;margin-top:12px}.eyebrow,.chapter-label{display:flex;align-items:center;gap:9px;color:var(--green);font:700 14px/1.3 var(--mono);letter-spacing:1.35px;text-transform:uppercase}.eyebrow:before,.chapter-label:before{content:"";display:block;height:3px;width:23px;background:#e86840}.chapter-label{margin:26px 0 8px;color:var(--mint);font-size:13px}.chapter-label:before{background:var(--amber)}.chap button{display:grid;width:100%;grid-template-columns:53px 1fr;align-items:baseline;text-align:left;gap:5px;color:#e7f1f8;font-weight:550;padding:10px 0;line-height:1.32;font-size:15px;border-bottom:1px solid #264058}.chap button span{font:14px var(--mono);color:#aac0d4}.chap button[aria-current=true],.chap button[aria-current=true] span,.chap button:hover,.chap button:hover span{color:var(--amber)}.chap button:last-child{border:0}
+.explain{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid #29455d;padding:22px 0 28px;color:var(--sky)}.explain p{max-width:760px}.see{text-decoration:none;color:var(--mint);font-weight:700}
+.lab{padding:64px 0 63px}.intro{font-size:18px;max-width:790px;color:var(--soft);margin-top:14px}h2{font:900 clamp(32px,4vw,55px)/1.035 var(--display);letter-spacing:-.036em;text-wrap:balance;margin:15px 0 10px}.deck{display:grid;grid-template-columns:minmax(300px,41%) minmax(0,1fr);align-items:center;gap:clamp(34px,6vw,86px);margin-top:34px}.board{color:#f9f5eb;background:var(--space);border-radius:19px;padding:22px clamp(14px,2vw,30px) 24px}.tallies{font:700 16px/1.3 var(--mono);color:var(--mint);gap:7px}.another{color:#f9f5eb;font:600 15px/1.3 var(--sans);text-decoration:underline;text-underline-offset:.25em;min-height:38px}.another:hover{color:var(--amber)}.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:15px}.pair{display:grid;grid-template-rows:auto 1fr 1fr;gap:12px;text-align:center}.job{font:700 17px/1.3 var(--mono);color:#faedcb}.chip{display:flex;align-items:center;justify-content:space-evenly;min-height:72px;border-radius:11px;background:#203a51;color:#dbe3e9;font:700 19px var(--mono);box-shadow:inset 0 -4px 0 #02132263;transition:transform .15s}.chip svg{width:43%;max-width:54px}.chip:hover{transform:translateY(-2px)}.chip[aria-pressed=true]{background:var(--mint);color:#08273e}.chip.hero[aria-pressed=true]{background:var(--amber)}.awake{display:none}.chip[aria-pressed=true] .awake{display:block}.chip[aria-pressed=true] .asleep{display:none}.chip .asleep{stroke:#ff917c}.instructions{font-size:14px;color:#bfd4e5;margin-top:20px}.compare{display:grid;gap:21px}.resultline{border-bottom:1px solid var(--grid);padding-bottom:18px}.headrow{gap:8px;flex-wrap:wrap;align-items:baseline}.headrow h3{font-size:23px;letter-spacing:-.035em;line-height:1.24}.number{font:bold 16px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--green)}.noback{color:var(--orange)}.routes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.routes span{display:flex;justify-content:center;background:color-mix(in srgb,var(--green) 10%,var(--cream));color:var(--green);border-radius:7px;padding:9px 7px;flex:1;white-space:nowrap;font:700 16px/1.45 var(--mono)}.routes .down{background:color-mix(in srgb,var(--orange) 10%,var(--cream));color:var(--orange)}.livecopy{line-height:1.46;min-height:3em;color:var(--soft)}.livecopy strong,.notes strong{color:var(--text)}.notes{margin-top:31px;line-height:1.55;color:var(--soft)}.notes summary{color:var(--text);line-height:1.32;font-size:18px;padding:8px 0}.notes p{margin:10px 0;max-width:880px}.math{font:500 17px/1.77 Georgia,serif}
+.curves{border-top:1px solid var(--grid);padding:60px 0 67px}.data{margin-top:30px;display:grid;grid-template-columns:1.65fr minmax(245px,1fr);align-items:center;gap:clamp(20px,4.8vw,85px)}.plot{min-width:0}.plot svg{width:100%;height:clamp(228px,24vw,328px);display:block;overflow:visible}.plot text{font:14px var(--mono);fill:var(--soft)}.axis{gap:10px;margin:14px 4px 0 0;font-weight:630}.axis input{flex:auto;min-width:40px;width:60%;margin:0;height:36px;accent-color:var(--green)}.axis label{font-size:15px}.axis output{font:700 20px var(--mono);width:4ch;text-align:right;color:var(--green)}.metas{gap:6px;padding:13px 0;border-bottom:1px solid var(--grid)}.metas b{font:700 24px var(--mono)}.metas span{font-weight:600;display:inline-flex;gap:10px;align-items:center}.metas span:before{content:"";width:22px;border-top:4px solid var(--green)}.metas.ded span:before{border-top:4px dashed var(--orange)}.gain{font:900 clamp(47px,5vw,72px)/1 var(--display);letter-spacing:-.033em;color:var(--green);margin-top:20px;font-variant-numeric:tabular-nums}.unit{font-size:20px;font-weight:700;line-height:1.25;margin-top:3px}.source{font-size:14px;color:var(--soft);max-width:740px;margin-top:22px}.moredetail{border-top:1px solid var(--grid);margin-top:32px;padding:20px 0 0}.moredetail summary{font-size:19px}.moredetail h3{margin-top:23px;line-height:1.4}.moredetail p{margin-top:10px;color:var(--soft);max-width:850px}.moredetail p b{color:var(--green);margin-right:7px}.credit{background:var(--space);color:#fffaf0;padding:53px 0 57px}.credit .eyebrow{color:var(--mint)}.credit h2{max-width:990px;font-size:clamp(24px,3.2vw,40px);line-height:1.09;letter-spacing:-.022em;margin:20px 0}.credit p{color:var(--sky)}.readmore{font:bold 16px var(--mono);gap:14px;color:var(--amber);text-underline-offset:.32em;display:inline-flex;margin-top:17px;overflow-wrap:anywhere}.foot{font-size:14px;margin-top:36px}
+@media(prefers-color-scheme:dark){:root{--cream:#0c2236;--text:#fff8e9;--soft:#c0d4e3;--green:#74f2d0;--orange:#ff9372;--grid:#33506c;--paper:#163148}}
+@media(max-width:1030px){.cinema{grid-template-columns:1fr;gap:20px}.seg{max-width:350px}.seg button{display:flex;gap:14px;min-height:40px;align-items:center;justify-content:center;flex-wrap:wrap}.seg button span{margin:0}.chapter-label{margin:17px 0 5px}.chap{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.chap button:last-child{border-bottom:1px solid #264058}.stage.short{height:clamp(400px,64vh,630px)}.top .wrap{max-width:870px}.deck{gap:29px}.chip{flex-direction:column;gap:3px;padding:8px 2px 11px;min-height:83px;font-size:16px}.chip svg{width:60%}.routes{gap:5px}.routes span{font-size:14px}.data{gap:34px}.lab,.curves{padding:46px 0}.wrap{width:91%}}
+@media(max-width:810px){.deck,.data{grid-template-columns:minmax(0,1fr);gap:26px}.board{max-width:540px;width:100%;margin:auto}.chip{flex-direction:row;min-height:64px;gap:0;padding:5px 2px 9px}.chip svg{width:45%}.counts{display:grid;grid-template-columns:1fr 1fr;gap:5px 24px}.metas{flex-wrap:wrap}.gain{margin-top:12px}.unit{align-self:center;margin-top:9px;font-size:18px}.livecopy{min-height:auto}.data{margin-top:23px}.plot svg{height:260px}.routes span{font-size:16px}.tallies{font-size:16px}.lab,.curves{padding:39px 0}.compare{gap:17px}}
+@media(max-width:595px){body{font-size:16px}.bar{min-height:64px;gap:8px}.brand{font-size:18px;gap:8px;letter-spacing:-.45px}.brand svg{width:30px;height:30px}.paperlink{font-size:14px;gap:5px}.paperlink svg{width:14px}.seg{max-width:none}.seg button{gap:7px;font-size:14px;padding:8px}.capline{margin:10px 0 0;font-size:13px}.chap{gap:0 12px}.chap button{font-size:14px;padding:10px 0;display:flex;flex-direction:column;gap:3px;justify-content:flex-start}.chap button span{font-size:13px}.intro{font-size:16px}.explain{padding:18px 0 26px;gap:12px}.cinema{padding-top:0;padding-bottom:16px;gap:15px}.pairs{gap:8px}.board{padding:15px 14px 19px}.tallies{font-size:15px}.instructions{margin-top:15px}.routes span{font-size:14px}.headrow h3{font-size:21px}.number{font-size:15px}.eyebrow{font-size:12px}.stage{border-radius:5px}.axis label{font-size:13px}.plot svg{height:222px}.counts{gap:5px 16px}.metas{font-size:15px;align-items:flex-start;flex-direction:column}.unit{font-size:16px}.gain{font-size:43px}.readmore{font-size:14px}.notes summary{font-size:17px}.deck{margin-top:23px}.data{gap:13px}.credit{padding:38px 0 44px}.wrap{width:90%}}
+@media(max-width:390px){.brand{font-size:16px}.paperlink{font-size:13px}.paperlink svg{display:none}.bar{gap:4px}.chip{font-size:14px}.chip svg{width:49%}.tallies{font-size:14px}.another{font-size:14px}.headrow h3{font-size:19px}.routes span{font-size:13px}.metas span{gap:5px;font-size:14px}.metas span:before{width:14px}.gain{font-size:37px}.seg button{gap:4px;font-size:13px}.seg button span{font-size:12px}.chapter-label{font-size:12px}.plot text{font-size:12px}.number{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<meta name="description" content="Six chips, three jobs, three survivors. Try the puzzle and discover how satellites can share encryption hardware."><meta property="og:title" content="Are Three Enough? A Satellite Security Puzzle"><meta property="og:type" content="website"><meta property="og:description" content="Watch the film, choose the surviving chips and explore the reliability model behind our IEEE Wireless Communications paper."><meta property="og:image" content="https://linan1994.github.io/satellite-security/Are_Three_Enough_Cover.jpg"><meta property="og:url" content="https://linan1994.github.io/satellite-security/"><link rel="canonical" href="https://linan1994.github.io/satellite-security/"></head>
+<body>
+<main>
+<section class="top" aria-label="Screening">
+<div class="wrap">
+<header class="bar">
+<div class="brand"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 50 50" fill="none"><path d="M3 14h44M3 25h44M3 36h44" stroke="#ffd363" stroke-width="5" stroke-linecap="round"/><rect x="7" y="5" width="36" height="40" rx="8" fill="#ffbc38"/><rect x="11" y="9" rx="6" width="28" height="30" fill="#0b2439"/><path d="M19 18v6m12-6v6m-12 5q6 6 12 0" stroke="#ffe28c" stroke-width="3.35" stroke-linecap="round"/></svg>A puzzle from orbit</div>
+<a class="paperlink" href="https://doi.org/10.1109/MWC.2026.3696899" target="_blank" rel="noopener noreferrer">Read the paper <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+</header>
+<h1 class="sr">Are Three Enough? A satellite security puzzle</h1>
+<div class="cinema">
+<div id="stage" class="stage">
+<video id="film" controls playsinline preload="metadata" aria-label="Are Three Enough? Full film with English captions" src="Are_Three_Enough.mp4" poster="Are_Three_Enough_Cover.jpg">Open the English video file in a media player.</video>
+<button id="play" type="button" class="play" aria-label="Play film" hidden><svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#ffbc38"/><path d="M32 22 60 40 32 58Z" fill="#07182b"/></svg></button>
+</div>
+<aside aria-label="Film navigation">
+<div class="seg" role="group" aria-label="Choose a film">
+<button type="button" id="full" aria-pressed="true">Full film <span>2:07.5</span></button>
+<button type="button" id="short" aria-pressed="false">Short cut <span>0:59.8</span></button>
+</div>
+<p class="capline" id="capline">English audio and captions · 16:9</p>
+<p class="chapter-label">Chapters</p><nav class="chap" id="chapters" aria-label="Jump to chapter"></nav>
+</aside>
+</div>
+<div class="explain"><p>Six chips protect a satellite’s commands. Three fail. Can the remaining three keep every job running?</p><a href="#challenge" class="see">Try the puzzle &nbsp;↓</a></div>
+</div>
+</section>
+<div class="wrap">
+<section id="challenge" class="lab" aria-labelledby="puz">
+<p class="eyebrow">01 &nbsp; / &nbsp; The puzzle</p>
+<h2 id="puz">Which chips survive?</h2>
+<p class="intro">Each job needs one working chip. Try the three survivors from the film, then bring a fourth chip back. Can one job still be left without a chip?</p>
+<div class="deck">
+<div class="board">
+<div class="tallies"><span id="total">3 of 6 working</span><button id="another" class="another" type="button">Another trio</button></div>
+<div class="pairs" id="pairs" role="group" aria-label="Toggle each chip between working and failed"></div>
+<p class="instructions">Tap a chip to change its state. Each column is a dedicated pair. A shared pool can assign a working chip to any job.</p>
+</div>
+<div class="compare" aria-live="polite" aria-atomic="true">
+<div class="resultline"><div class="headrow"><h3>Dedicated pairs</h3><span class="number" id="ded-on"></span></div><div class="routes" id="ded-jobs"></div></div>
+<div class="resultline"><div class="headrow"><h3>Shared pool</h3><span class="number" id="pool-on"></span></div><div class="routes" id="pool-jobs"></div></div>
+<p class="livecopy" id="outcome"></p>
+</div>
+</div>
+<details class="notes">
+<summary>How many combinations work?</summary>
+<p>Suppose exactly three chips survive and every trio is equally likely. You can choose three chips out of six in 20 ways. With dedicated pairs, each of the three jobs gives you two choices. That makes 2 × 2 × 2 = 8 successful trios, or 40%. The shared pool can use all 20 trios.</p>
+<p>With four survivors, two chips have failed. They can be the two chips for A, B or C. Those are the three cases in which a whole pair fails. Dedicated pairs can handle 12 of the 15 possible groups of four. Pooling can handle all 15.</p>
+<p class="source">In the paper, the chips are cipher modules and the jobs are three distinct operation and management flows. Each flow keeps its own key. The animation assumes the router can reassign a working module whenever needed.</p>
+</details>
+</section>
+<section class="curves" aria-labelledby="ct">
+<p class="eyebrow">02 &nbsp; / &nbsp; The model</p>
+<h2 id="ct">What changes over time?</h2>
+<p class="intro">As the chips age, the satellite could have anywhere from zero to six left. Move the slider to see the probability that all three jobs can still run.</p>
+<div class="data">
+<figure class="plot"><svg id="graph" role="img" aria-label="Probability that all three jobs are operational by year for a shared pool and for dedicated pairs"></svg>
+<div class="axis"><label for="year">Year</label><input type="range" min="0" max="15" step=".5" value="4.5" id="year"><output for="year" id="tval">4.5</output></div>
+</figure>
+<div class="counts" aria-live="polite" aria-atomic="true">
+<div class="metas"><span>Shared pool</span><b id="poolRate"></b></div>
+<div class="metas ded"><span>Dedicated pairs</span><b id="dedRate"></b></div>
+<div class="gain" id="gain"></div><p class="unit" id="points">percentage points from pooling</p>
+</div>
+</div>
+<p class="source">Model values for the first 15 years of Fig. 6(a). Each chip has an independent Weibull lifetime with shape 0.6 and scale 10 years. The paper reports a peak gap of about 0.23 near year 4.5. The curves describe simulated reliability.</p>
+<details class="notes">
+<summary>Why does the advantage peak and then shrink?</summary>
+<p>With five or six working chips, every pair still has a survivor. With two or fewer, neither design can cover all three jobs. Pooling makes a difference only when exactly three or four chips survive and an entire pair has failed.</p>
+<p>At year <b id="tyear"></b>, the 12 extra trios contribute <b id="three"></b> percentage points. The 3 extra groups of four contribute <b id="four"></b> percentage points. These terms add up to the gap, subject to rounding.</p>
+<p class="math">Let <i>p</i> = exp[−(<i>t</i>/10)<sup>0.6</sup>] be the probability that a chip survives for <i>t</i> years, and let <i>q</i> = 1 − <i>p</i>. The additional probability of covering all three jobs is <b>12<i>p</i><sup>3</sup><i>q</i><sup>3</sup> + 3<i>p</i><sup>4</sup><i>q</i><sup>2</sup></b>.</p>
+<p><strong>Can we predict the peak?</strong> The gap reaches its maximum when a single chip has about a 54% chance of surviving. The lifetime model tells us when that happens.</p>
+<p class="math">Writing the gap as Δ(<i>p</i>) = 3<i>p</i><sup>3</sup>(1 − <i>p</i>)<sup>2</sup>(4 − 3<i>p</i>), we get Δ′(<i>p</i>) = 6<i>p</i><sup>2</sup>(1 − <i>p</i>)(9<i>p</i><sup>2</sup> − 16<i>p</i> + 6). The only turning point between 0 and 1 is <i>p</i> = (8 − √10)/9 ≈ 0.538. Substitution gives <i>t</i> = 10(−ln <i>p</i>)<sup>5/3</sup> ≈ <b>4.52 years</b>.</p>
+<p class="source">This derivation extends the film’s puzzle using the paper’s six-module model. The peak time depends on the assumed lifetime distribution. It is a model result, with no claim about the lifetime of hardware in orbit.</p>
+</details>
+<details class="moredetail"><summary>English transcript of the full film</summary><h3>00:00  Are three enough?</h3>
+
+<p><b>Narrator</b> Your satellite has six chips to encrypt and decrypt commands. You just lost half of them. You’ve got three chips left, and three jobs to do. So, are three enough? Each job has its own pair. Both chips for job A just failed. Hey, could you fill in?</p>
+
+<p><b>Chip 04</b> Oh, I can do that! Oh, wait. Sorry. I’m assigned to B.</p>
+
+<h3>00:22  The twenty possible trios</h3>
+
+<p><b>Narrator</b> So, how often do you get lucky? Suppose any three chips are equally likely to survive. There are twenty possible trios. To keep every job running, you need one survivor from each pair. Two choices, times two, times two. Eight out of twenty. Forty percent.</p>
+
+<h3>00:40  A second chance for Chip 04</h3>
+
+<p><b>Narrator</b> Now let the satellite’s router draw from one shared pool. Each job keeps its own key, and any working chip can step in.</p>
+
+<p><b>Chip 04</b> Hey, job A! I’ve got you covered.</p>
+
+<p><b>Narrator</b> With three survivors, all twenty trios work. The chips last just as long as before. What changes is which failures the system can survive.</p>
+
+<h3>00:59  Reliability over time</h3>
+
+<p><b>Narrator</b> In our simulation, around year four and a half, pooling raised the chance of keeping all three jobs running by about twenty-three percentage points.</p>
+
+<h3>01:08  Can a relay forward a command without reading it?</h3>
+
+<p><b>Narrator</b> Now zoom out. How does a command cross a whole constellation without every satellite reading it? The command stays encrypted from end to end. Each relay swaps the routing label. Even the meaning of a label can change over time. That makes the route harder to trace, without making each relay decrypt the command.</p>
+
+<h3>01:27  The repair paradox</h3>
+
+<p><b>Narrator</b> But what if the satellite at the far end can’t decrypt anything?</p>
+
+<p><b>Chip 04</b> Easy. Just send an encrypted command to fix the… Oh.</p>
+
+<h3>01:35  How long should a satellite wait?</h3>
+
+<p><b>Narrator</b> In our design, a request for safe mode starts a countdown. We call that window M. If ground control spots a fake request, it can cancel the switch. If no cancellation arrives in time, the satellite enters safe mode. More time to catch a fake also means a longer wait in a real emergency. So, how long would you give Earth to answer?</p>
+
+<h3>01:58  The paper</h3>
+
+<p><b>Narrator</b> Explore the full design in our paper in IEEE Wireless Communications.</p>
+
+</details>
+</section>
+</div>
+<footer class="credit">
+<div class="wrap"><p class="eyebrow">IEEE Wireless Communications &nbsp; / &nbsp; 2026</p>
+<h2>Toward Secure Operation and Management (O&amp;M) of Satellite Constellations: Efficiency, Resilience, and Reliability in a Network Perspective</h2>
+<p>Linan Huang, Peilong Liu, Xi Chen, Zhiyuan Lin, Jian Yan, and Linling Kuang</p>
+<a class="readmore" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MWC.2026.3696899">doi.org/10.1109/MWC.2026.3696899 ↗</a>
+<p class="foot">Original animation and music · Synthetic English voices · Illustrated model of a satellite constellation</p>
+</div>
+</footer>
+</main>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id)
+const film=$('film'),play=$('play'),short=$('short'),full=$('full'),caption=$('capline'),chapters=$('chapters')
+const timeline=[[0,"Three chips, three jobs"],[22.27,"Twenty possible trios"],[39.83,"A shared pool"],[59.23,"Reliability over time"],[68,"An encrypted journey"],[87,"The repair paradox"],[95,"The countdown"],[118.3,"The paper"]]
+let entries=[],isShort=false,failed=false
+const stamp=t=>String(Math.floor(Math.round(t)/60)).padStart(2,'0')+':'+String(Math.round(t)%60).padStart(2,'0')
+function highlight(){
+ let i=entries.findLastIndex?entries.findLastIndex(e=>film.currentTime>=e[0]-.02):entries.filter(e=>film.currentTime>=e[0]-.02).length-1
+ ;[...chapters.children].forEach((b,j)=>{if(i===j)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+}
+function showError(){
+ failed=true;play.hidden=true;film.controls=true;caption.textContent='Open the matching MP4 in the same folder to watch the film.'
+}
+function start(){
+ film.controls=true;play.hidden=true
+ film.play().catch(e=>{if(e.name!=='AbortError'&&film.error)showError()})
+}
+function jump(t){
+ if(film.readyState>=1)film.currentTime=t
+ else film.addEventListener('loadedmetadata',()=>{film.currentTime=t},{once:true})
+ start()
+ const box=film.getBoundingClientRect()
+ if(box.bottom>window.innerHeight||box.top<0)$('stage').scrollIntoView({block:'center'})
+}
+function mode(s,init=false){
+ if(!init&&s===isShort)return
+ film.pause()
+ isShort=s;failed=false
+ $('stage').classList.toggle('short',s)
+ short.setAttribute('aria-pressed',String(s));full.setAttribute('aria-pressed',String(!s))
+ caption.textContent='English audio and captions · '+(s?'9:16':'16:9')
+ film.setAttribute('aria-label','Are Three Enough? '+(s?'Short cut':'Full film')+' with English captions')
+ if(!init){
+  film.poster=s?'Are_Three_Enough_Short_Cover.jpg':'Are_Three_Enough_Cover.jpg'
+  film.src=s?'Are_Three_Enough_Short.mp4':'Are_Three_Enough.mp4';film.load()
+ }
+ film.controls=false;play.hidden=false
+ entries=s?[...timeline.slice(0,3),[49.8,'The answer'],[52.83,'The paper']]:timeline
+ chapters.replaceChildren()
+ for(const [t,title] of entries){
+  const btn=document.createElement('button')
+  btn.type='button'
+  const tm=document.createElement('span')
+  tm.textContent=stamp(t);btn.append(tm,document.createTextNode(title))
+  btn.addEventListener('click',()=>jump(t));chapters.appendChild(btn)
+ }
+ highlight()
+ if(film.error)showError()
+}
+play.onclick=start
+film.addEventListener('error',showError)
+film.addEventListener('timeupdate',highlight)
+film.addEventListener('seeked',highlight)
+film.addEventListener('play',()=>{film.controls=true;play.hidden=true})
+film.addEventListener('ended',()=>{film.controls=false;play.hidden=false;play.setAttribute('aria-label','Replay film')})
+full.onclick=()=>mode(false)
+short.onclick=()=>mode(true)
+mode(false,true)
+
+const cards=[],letters=['A','B','C']
+let working=44
+const sets=Array.from({length:64},(_,mask)=>Array.from({length:6},(_,i)=>i).filter(i=>mask>>i & 1))
+const counts=Array.from({length:7},(_,k)=>sets.filter(g=>g.length===k))
+const chips=x=>String(x+1).padStart(2,'0')
+const groups=arr=>letters.map((_,j)=>arr.find(i=>Math.floor(i/2)===j))
+const alive=a=>a.filter(i=>i!==undefined).length
+function arrangements(mask){
+ const v=sets[mask],fixed=groups(v),pool=[...fixed],free=v.filter(i=>!fixed.includes(i))
+ for(let j=0;j<3;j++)if(pool[j]===undefined&&free.length)pool[j]=free.shift()
+ return [fixed,pool]
+}
+function row(id,a){
+ const n=alive(a)
+ $(id+'-on').textContent=n+' of 3 jobs running'
+ $(id+'-on').classList.toggle('noback',n<3)
+ const row=$(id+'-jobs');row.replaceChildren()
+ for(let j=0;j<3;j++){
+  const el=document.createElement('span'),b=a[j]
+  el.textContent=letters[j]+(b===undefined?' · off':' ← '+chips(b))
+  el.setAttribute('aria-label','Job '+letters[j]+(b===undefined?' offline':' served by Chip '+chips(b)))
+  if(b===undefined)el.className='down'
+  row.append(el)
+ }
+}
+function update(){
+ const v=sets[working],k=v.length
+ cards.forEach((b,i)=>{
+  const on=v.includes(i);b.setAttribute('aria-pressed',String(on))
+  b.setAttribute('aria-label','Chip '+chips(i)+', '+(on?'working':'failed')+', pair '+letters[i>>1])
+ })
+ const [a,b]=arrangements(working)
+ row('ded',a);row('pool',b)
+ $('total').textContent=k+' of 6 working'
+ const cases=counts[k],good=cases.filter(x=>alive(groups(x))===3).length
+ const missed=letters[a.findIndex(i=>i===undefined)]
+ const txt=k<3?'Each job needs its own working chip. Neither design can cover all three jobs with fewer than three chips.':
+  k>4?'Every pair still has at least one working chip. Both designs cover all three jobs in every possible case.':
+  (alive(a)===3?'All three pairs are covered here. ':'The pool can rescue job '+missed+'. ')+
+  'With exactly '+k+' survivors, dedicated pairs cover all jobs in <strong>'+good+' of '+cases.length+'</strong> cases. The pool covers <strong>all '+cases.length+'</strong>.'
+ $('outcome').innerHTML=txt
+}
+for(let j=0;j<3;j++){
+ const pair=document.createElement('div');pair.className='pair'
+ pair.innerHTML='<span class="job">Job '+letters[j]+'</span>'
+ for(let k=0;k<2;k++){
+  const i=j*2+k,b=document.createElement('button')
+  b.className='chip'+(i===3?' hero':'');b.type='button'
+  b.innerHTML='<svg viewBox="0 0 60 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><g class="awake"><path d="M16 10v12m28-12v12" stroke-width="7"/><path d="M19 31q11 11 22 0" stroke-width="4"/></g><g class="asleep" stroke-width="4"><path d="m10 12 12 12m0-12L10 24m28-12 12 12m0-12L38 24M24 35h12"/></g></svg>'+chips(i)
+  b.onclick=()=>{working^=1<<i;update()};cards.push(b);pair.appendChild(b)
+ }
+ $('pairs').appendChild(pair)
+}
+const picks=sets.map((a,i)=>a.length===3?i:-1).filter(i=>i>=0)
+$('another').onclick=()=>{
+ const at=picks.indexOf(working)
+ working=picks[(at+7)%picks.length];update()
+}
+update()
+
+const values=[[0.0, 1.0, 1.0], [0.5, 0.931649, 0.993708], [1.0, 0.859163, 0.975262], [1.5, 0.791089, 0.948214], [2.0, 0.72837, 0.915527], [2.5, 0.670958, 0.879384], [3.0, 0.618542, 0.841313], [3.5, 0.570696, 0.802417], [4.0, 0.52702, 0.763479], [4.5, 0.487132, 0.725054], [5.0, 0.45067, 0.687524], [5.5, 0.417303, 0.651153], [6.0, 0.386745, 0.616127], [6.5, 0.358719, 0.582545], [7.0, 0.332996, 0.550468], [7.5, 0.309361, 0.51991], [8.0, 0.287627, 0.490878], [8.5, 0.267613, 0.463344], [9.0, 0.249168, 0.437275], [9.5, 0.232158, 0.412606], [10.0, 0.216452, 0.389318], [10.5, 0.201947, 0.367321], [11.0, 0.188523, 0.346572], [11.5, 0.176106, 0.327009], [12.0, 0.164597, 0.30857], [12.5, 0.153935, 0.2912], [13.0, 0.144035, 0.274835], [13.5, 0.134851, 0.259421], [14.0, 0.126318, 0.244908], [14.5, 0.118389, 0.231242], [15.0, 0.111008, 0.218374]]
+const year=$('year'),g=$('graph')
+function plot(){
+ const index=Math.round(+year.value*2)
+ const [t,d,p]=values[index]
+ const fmt=x=>(x*100).toFixed(1)+'%'
+ const w=g.clientWidth,h=g.clientHeight
+ if(w<1||h<1)return
+ const l=w<380?42:52,base=h-29,right=w-15,top=15
+ const X=a=>l+a/15*(right-l),Y=a=>base-(base-top)*a
+ let parts=[]
+ const path=(d,stroke,width,opt='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" '+opt+'/>'
+ const text=(x,y,value,align)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+value+'</text>'
+ for(const a of [0,.25,.5,.75,1]){
+  parts.push(path('M'+l+' '+Y(a)+'H'+right,'var(--grid)',1))
+  parts.push(text(l-9,Y(a)+4,a*100+'%','end'))
+ }
+ for(const m of (w<375?[0,5,10,15]:[0,3,6,9,12,15])){
+  parts.push(text(X(m),base+22,m,'middle'))
+ }
+ const points=(j,rev=false)=>(rev?values.slice().reverse():values).map(a=>X(a[0])+','+Y(a[j])).join(' ')
+ parts.push('<polygon points="'+points(2)+' '+points(1,true)+'" fill="var(--green)" opacity=".075"/>')
+ parts.push(path('M'+X(t)+' '+top+'V'+base,'var(--soft)',1,'stroke-dasharray="3 4"'))
+ parts.push(path('M'+X(t)+' '+Y(d)+'V'+Y(p),'var(--amber)',5.5))
+ for(const j of [2,1]){
+  const col=j===1?'var(--orange)':'var(--green)'
+  parts.push(path('M'+points(j),col,3.4,'stroke-linejoin="round" '+(j===1?'stroke-dasharray="8 4"':'')))
+  parts.push('<circle cx="'+X(t)+'" cy="'+Y(j===1?d:p)+'" r="6" fill="'+col+'" stroke="var(--cream)" stroke-width="2.6"/>')
+ }
+ g.innerHTML=parts.join('')
+ $('tval').textContent=t.toFixed(1);$('tyear').textContent=t.toFixed(1)
+ year.setAttribute('aria-valuetext',String(t)+(t===1?' year':' years'))
+ $('dedRate').textContent=fmt(d);$('poolRate').textContent=fmt(p)
+ $('gain').textContent=(p>d?'+':'')+((p-d)*100).toFixed(1)
+ $('points').textContent=Math.abs((p-d)*100-1)<.05?'percentage point from pooling':'percentage points from pooling'
+ const r=Math.exp(-Math.pow(t/10,.6)),q=1-r
+ $('three').textContent=(1200*r**3*q**3).toFixed(1)
+ $('four').textContent=(300*r**4*q**2).toFixed(1)
+ g.setAttribute('aria-label','Year '+t+'. Probability of all three jobs running in the model. Shared pool '+fmt(p)+', dedicated pairs '+fmt(d)+'.')
+}
+year.oninput=plot
+if('ResizeObserver' in window)new ResizeObserver(plot).observe(g)
+else window.addEventListener('resize',plot)
+plot()
+})()
+
+</script>
+</body>
+</html>
+
