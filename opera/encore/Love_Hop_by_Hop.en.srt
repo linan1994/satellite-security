@@ -1,0 +1,135 @@
+1
+00:00:00,220 --> 00:00:05,530
+[Chorus and orchestra]
+
+2
+00:00:05,970 --> 00:00:08,390
+A letter for a distant star!
+
+3
+00:00:08,410 --> 00:00:12,350
+I know the way. It isn’t far.
+
+4
+00:00:12,460 --> 00:00:13,680
+[Hop-by-hop encryption]
+
+5
+00:00:13,810 --> 00:00:15,820
+Unseal, reseal,
+
+6
+00:00:15,860 --> 00:00:19,270
+and pass it on!
+
+7
+00:00:19,710 --> 00:00:21,750
+Unseal, reseal,
+
+8
+00:00:21,780 --> 00:00:24,570
+from dusk till dawn.
+
+9
+00:00:24,770 --> 00:00:28,190
+Must you do that at every stop?
+
+10
+00:00:28,330 --> 00:00:30,480
+It’s in my contract.
+
+11
+00:00:30,510 --> 00:00:32,280
+Hop by hop!
+
+12
+00:00:32,420 --> 00:00:36,220
+I never read your mail, my dear.
+
+13
+00:00:36,300 --> 00:00:38,220
+Then why, good sir,
+
+14
+00:00:38,240 --> 00:00:40,260
+that little tear?
+
+15
+00:00:40,850 --> 00:00:42,610
+The violins!
+
+16
+00:00:42,780 --> 00:00:46,220
+Then seal it all from head to toe!
+
+17
+00:00:46,450 --> 00:00:50,410
+But how am I to know where to go?
+
+18
+00:00:50,810 --> 00:00:54,030
+A little tag for you to see,
+
+19
+00:00:54,190 --> 00:00:58,260
+a little lock for him and me!
+
+20
+00:00:59,160 --> 00:01:02,960
+Change the tag and keep the seal.
+
+21
+00:01:03,290 --> 00:01:06,870
+Only you know how I feel.
+
+22
+00:01:07,530 --> 00:01:10,860
+Change my name from star to star.
+
+23
+00:01:11,230 --> 00:01:14,820
+My heart knows where you are,
+
+24
+00:01:14,920 --> 00:01:20,940
+knows where you are.
+
+25
+00:01:21,040 --> 00:01:24,620
+[Violin solo] Ground seals the message for C.
+
+26
+00:01:24,810 --> 00:01:27,540
+A swaps 0x01 for 0x03.
+
+27
+00:01:27,730 --> 00:01:31,020
+B swaps 0x03 for 0x05 and forwards to C.
+
+28
+00:01:31,400 --> 00:01:35,280
+Today I’m Three.
+
+29
+00:01:35,310 --> 00:01:38,860
+Tonight I’m Two.
+
+30
+00:01:39,040 --> 00:01:42,050
+I change my name.
+
+31
+00:01:42,160 --> 00:01:50,610
+I still love you!
+
+32
+00:01:51,500 --> 00:01:57,410
+My heart knows where you are!
+
+33
+00:01:57,660 --> 00:02:01,340
+[A postscript] P.S. I cried, too.
+
+34
+00:02:02,260 --> 00:02:09,190
+[A solo violin plays the final phrase.]

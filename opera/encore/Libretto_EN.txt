@@ -1,0 +1,92 @@
+﻿LOVE, HOP BY HOP
+A comic opera in orbit
+
+THE POSTMAN    A satellite relay with impeccable manners.
+THE LETTER     An operations message with a secret.
+THE STAR       The satellite waiting at the far end.
+
+I. THE CONTRACT
+
+THE POSTMAN
+A letter for a distant star!
+I know the way. It isn’t far.
+Unseal, reseal,
+and pass it on!
+Unseal, reseal,
+from dusk till dawn.
+
+THE LETTER
+Must you do that at every stop?
+
+THE POSTMAN
+It’s in my contract.
+Hop by hop!
+I never read your mail, my dear.
+
+THE LETTER
+Then why, good sir,
+that little tear?
+
+THE POSTMAN
+The violins!
+
+II. THE ADDRESS
+
+THE LETTER
+Then seal it all from head to toe!
+
+THE POSTMAN
+But how am I to know where to go?
+
+THE LETTER
+A little tag for you to see,
+a little lock for him and me!
+
+CHORUS
+Change the tag and keep the seal.
+
+THE LETTER
+Only you know how I feel.
+
+ENSEMBLE
+Change my name from star to star.
+
+THE LETTER
+My heart knows where you are,
+knows where you are.
+
+III. THE LATE LETTER
+
+[A violin plays. On the same link from A to B, the routing label is about to change.]
+
+
+THE LETTER
+Today I’m Three.
+Tonight I’m Two.
+I change my name.
+I still love you!
+
+ENSEMBLE
+My heart knows where you are!
+
+[The Star dabs away a tear.]
+
+THE STAR, in a postscript
+P.S. I cried, too.
+
+BEHIND THE CURTAIN
+
+The love letter is a fictional stand-in for a satellite operations frame. In the hop-by-hop scheme considered in the paper, every trusted relay decrypts and re-encrypts the frame. Encrypting the entire frame end to end can also hide the routing information that an onboard router needs.
+
+The proposed hybrid scheme keeps the content encrypted between endpoints. The relay uses a routing label that can change at each hop and over time. Essential physical-layer fields, including synchronization markers, remain in cleartext.
+
+In Example 1, the route uses 0x01, 0x03 and 0x05. After an update, the middle label becomes 0x02. During the transition, B can temporarily map both 0x03 and 0x02 to 0x05. This allows late frames to reach C while the routers switch at different times. Three and Two are routing labels on the same link. They do not identify satellites. The time of day is theatrical.
+
+PAPER
+
+Linan Huang, Peilong Liu, Xi Chen, Zhiyuan Lin, Jian Yan and Linling Kuang
+Toward Secure Operation and Management (O&M) of Satellite Constellations: Efficiency, Resilience, and Reliability in a Network Perspective
+IEEE Wireless Communications, 2026. Figure 3 and Example 1.
+https://doi.org/10.1109/MWC.2026.3696899
+
+Original fictional characters, synthetic singing, orchestral samples and computer animation. The example illustrates a proposed design. It does not depict an in-orbit experiment.
